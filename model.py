@@ -24,6 +24,7 @@ def build_token_to_id_vocab(sentences, specials=('<pad>', '<bos>', '<eos>', '<un
     return vocab
 
 # Step 2 - build_id_to_token_vocab
+# Step 2 - build_id_to_token_vocab
 def build_id_to_token_vocab(token_to_id):
     # TODO: build the inverse id-to-token dictionary from token_to_id
     id_to_token = {}
@@ -78,6 +79,7 @@ def stack_padded_sequences_to_batch(padded_sequences):
     # TODO: stack padded id sequences into a (B, L) torch.long tensor
     return torch.tensor(padded_sequences, dtype=torch.long)
 
+# Step 7 - scale_embeddings_by_sqrt_d_model
 # Step 7 - scale_embeddings_by_sqrt_d_model
 import math
 import torch
@@ -215,14 +217,27 @@ def softmax_attention_weights(masked_scores):
 
     return weights
 
-# Step 21 - apply_attention_weights_to_values (not yet solved)
-# TODO: implement
+# Step 21 - apply_attention_weights_to_values
+import torch
+
+def apply_attention_weights_to_values(attention_weights, value):
+    """Multiply attention weights by the value matrix to produce context vectors."""
+    # TODO: combine attention weights (..., Lq, Lk) with value (..., Lk, d_v)
+    return torch.matmul(attention_weights,value
+    )
 
 # Step 22 - scaled_dot_product_attention (not yet solved)
 # TODO: implement
 
-# Step 23 - split_last_dim_into_heads (not yet solved)
-# TODO: implement
+# Step 23 - split_last_dim_into_heads
+import torch
+
+def split_last_dim_into_heads(tensor, num_heads):
+    # TODO: reshape (B, L, d_model) into (B, L, num_heads, d_model // num_heads)
+    b,l,d_model = tensor.shape
+    d_k = d_model//num_heads
+    x = tensor.reshape(b,l,num_heads,d_k)
+    return x
 
 # Step 24 - transpose_heads_before_sequence (not yet solved)
 # TODO: implement
